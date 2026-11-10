@@ -41,62 +41,144 @@ main:
         addiu $a2, $a2, 8		# Increment y by 8
         bne $a2, 128, grid_loop_y	# Exit outer loop when y is 128
     
-    # Map area
+    # Map
+    #------------------------------------------------------
+    # Rooms
+    # Main room
     li $a0, 32		# x1
     li $a1, 64		# width
     li $a2, 32		# y1
-    li $a3, 64		# height
-    
+    li $a3, 32		# height
     jal rect_nofill	# Invoke rect_nofill procedure
     
-    # Enemy
-    li $t0, 0x00FF0000	# Color: red in 24-bit RGB
-    li $a0, 62		# x1
-    li $a1, 4		# width
+    # Stage
+    li $a0, 52		# x1
+    li $a1, 24		# width
+    li $a2, 23		# y1
+    li $a3, 10		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # East-wing-a
+    li $a0, 100		# x1
+    li $a1, 14		# width
+    li $a2, 40		# y1
+    li $a3, 24		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # East-wing-b
+    li $a0, 88		# x1
+    li $a1, 22		# width
+    li $a2, 68		# y1
+    li $a3, 14		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # West-wing-a
+    li $a0, 14		# x1
+    li $a1, 14		# width
     li $a2, 36		# y1
-    li $a3, 4		# height
+    li $a3, 12		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
     
-    jal draw_rect	# Invoke draw_rect procedure
+    # West-wing-b
+    li $a0, 10		# x1
+    li $a1, 18		# width
+    li $a2, 52		# y1
+    li $a3, 30		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
     
-    # Movement position prototyping (relative to top left pixel of enemy)
-    # Note: depending on how we actually decide to implement this, we could store possible positions for each animatronic in a different file
-    enemy1_pos1:
-    	move $t0, $a0		# Temporarily store current $a0
-    	li $a0, 800		# Set wait time in milliseconds
-    	li $v0, 32		# syscall 32: pause program execution
-    	syscall
-    	move $a0, $t0		# Restore $a0
-    	
-    	# Remove from previous position
-    	li $t0, 0x00000000 	# Color: black in 24-bit RGB
-    	jal draw_rect		# Invoke draw_rect procedure
-    	
-    	# Draw in new position
-        li $t0, 0x00FF0000 	# Color: red in 24-bit RGB
-        li $a0, 62		# x1
-        li $a1, 4		# width
-        li $a2, 52		# y1
-        li $a3, 4		# height
-        jal draw_rect		# Invoke draw_rect procedure
-        
-    enemy2_pos2:
-    	move $t0, $a0		# Temporarily store current $a0
-    	li $a0, 800		# Set wait time in milliseconds
-    	li $v0, 32		# syscall 32: pause program execution
-    	syscall
-    	move $a0, $t0		# Restore $a0
-    	
-    	# Remove from previous position
-    	li $t0, 0x00000000 	# Color: black in 24-bit RGB
-        jal draw_rect		# Invoke draw_rect procedure
-        
-        # Draw in new position
-        li $t0, 0x00FF0000 	# Color: red in 24-bit RGB
-        li $a0, 62		# x1
-        li $a1, 4		# width
-        li $a2, 68		# y1
-        li $a3, 4		# height
-        jal draw_rect		# Invoke draw_rect procedure
+    # East hallway
+    li $a0, 74		# x1
+    li $a1, 10		# width
+    li $a2, 68		# y1
+    li $a3, 32		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # West hallway
+    li $a0, 44		# x1
+    li $a1, 10		# width
+    li $a2, 68		# y1
+    li $a3, 32		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Security room (player location)
+    li $a0, 58		# x1
+    li $a1, 12		# width
+    li $a2, 84		# y1
+    li $a3, 12		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Connections
+    # Main room to East-wing-a
+    li $a0, 95		# x1
+    li $a1, 6		# width
+    li $a2, 44		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Main room to West-wing-a
+    li $a0, 27		# x1
+    li $a1, 6		# width
+    li $a2, 39		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Main room to West-wing-b
+    li $a0, 27		# x1
+    li $a1, 6		# width
+    li $a2, 55		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Main room to East hallway
+    li $a0, 76		# x1
+    li $a1, 6		# width
+    li $a2, 63		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # Main room to West hallway
+    li $a0, 46		# x1
+    li $a1, 6		# width
+    li $a2, 63		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # East-wing-a to East-wing-b
+    li $a0, 102		# x1
+    li $a1, 6		# width
+    li $a2, 63		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # East-wing-b to East hallway
+    li $a0, 83		# x1
+    li $a1, 6		# width
+    li $a2, 72		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # West-wing-b to West hallway
+    li $a0, 27		# x1
+    li $a1, 18		# width
+    li $a2, 72		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # East hallway to Security room (right door)
+    li $a0, 53		# x1
+    li $a1, 6		# width
+    li $a2, 87		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    
+    # West hallway to Security room (left door)
+    li $a0, 69		# x1
+    li $a1, 6		# width
+    li $a2, 87		# y1
+    li $a3, 6		# height
+    jal rect_nofill	# Invoke rect_nofill procedure
+    #------------------------------------------------------
+    
     #---------------------------------------------------------------------------------------------------------------------
     
     # Exit program
@@ -110,8 +192,8 @@ main:
         move $s2, $a2	# $s2 = $a2 is y1
         move $s3, $a3	# $s3 = $a3 is height
 
-        beq $s1, $zero, nofill_rect_return	# Zero width: draw nothing
-        beq $s3, $zero, nofill_rect_return	# Zero height: draw nothing
+        beq $s1, $zero, rect_nofill_return	# Zero width: draw nothing
+        beq $s3, $zero, rect_nofill_return	# Zero height: draw nothing
 
         li $t0, 0x00FFFFFF 		# Color: white in 24-bit RGB
 
@@ -134,16 +216,16 @@ main:
         li $t4, 0x200 			# Offset per display row in bytes (0x200 = 512 = 128*4)
     	
         #-----------------------------------------------------------------------------------------------------------------
-        nofill_rect_y:
+        rect_nofill_y:
             move $t3, $s2			# Pointer to current pixel to start x loops; start at top-left corner
             seq $t1, $t3, $t5			# $t1 = 1 if current row is starting row
             
-            bne $t1, $zero, nofill_rect_x	# Skip to rect_x_loop if $t1 == 1
+            bne $t1, $zero, rect_nofill_x	# Skip to rect_nofill_x if $t1 == 1
                 addi $t5, $s3, -512		# Set $t5 to last row starting address
                 seq $t1, $t3, $t5		# $t1 = 1 if current row is ending row
                  
             #-----------------------------------------------------------------------------------------------------------------
-            nofill_rect_x:
+            rect_nofill_x:
                 beq $t1, $zero, no_fill		# If $t1 == 1, draw entire line; else, draw only at start and end of row			
                     sw $t0, ($t3) 		# Paint this pixel
                 no_fill:
@@ -159,17 +241,17 @@ main:
                 addi $t2, $t2, 4		# Restore $t2 to row ending address
                 
                 addiu $t3, $t3, 4 		# Increment byte address
-                bne $t3, $t2, nofill_rect_x	# Keep going if not past the right edge of the rectangle
+                bne $t3, $t2, rect_nofill_x	# Keep going if not past the right edge of the rectangle
             #-----------------------------------------------------------------------------------------------------------------
     
-        # Continue Y loop for each row
-        addu $s2, $s2, $t4			# Advace one row (left-edge pointer)
-        addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
-        bne $s2, $s3, nofill_rect_y		# Keep going if not exceeding the bottom of the rectangle
+            # Continue Y loop for each row
+            addu $s2, $s2, $t4			# Advace one row (left-edge pointer)
+            addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
+            bne $s2, $s3, rect_nofill_y		# Keep going if not exceeding the bottom of the rectangle
         #-----------------------------------------------------------------------------------------------------------------
 
         # Return from the rectangle procedure
-        nofill_rect_return:
+        rect_nofill_return:
         jr $ra
         
         
@@ -211,10 +293,10 @@ main:
                 bne $t3, $t2, rect_x_loop 	# Keep going if not past the right edge of the rectangle
             #-----------------------------------------------------------------------------------------------------------------
     
-        # Continue Y loop for each row
-        addu $s2, $s2, $t4			# Advace one row (left-edge pointer)
-        addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
-        bne $s2, $s3, rect_y_loop 		# Keep going if not exceeding the bottom of the rectangle
+            # Continue Y loop for each row
+            addu $s2, $s2, $t4		# Advace one row (left-edge pointer)
+            addu $t2, $t2, $t4		# Advace one row (right-edge pointer)
+            bne $s2, $s3, rect_y_loop 	# Keep going if not exceeding the bottom of the rectangle
         #-----------------------------------------------------------------------------------------------------------------
 
         # Return from the rectangle procedure

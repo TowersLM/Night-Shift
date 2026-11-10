@@ -53,8 +53,8 @@ main:
         # $a2 is y1
         # $a3 is height
 
-        beq $a1, $zero, nofill_rect_return	# Zero width: draw nothing
-        beq $a3, $zero, nofill_rect_return	# Zero height: draw nothing
+        beq $a1, $zero, rect_nofill_return	# Zero width: draw nothing
+        beq $a3, $zero, rect_nofill_return	# Zero height: draw nothing
 
         li $t0, 0x00FFFFFF 		# Color: white in 24-bit RGB
 
@@ -77,17 +77,17 @@ main:
         li $t4, 0x200 			# Offset per display row in bytes (0x200 = 512 = 128*4)
     	
         #-----------------------------------------------------------------------------------------------------------------
-        nofill_rect_y:
+        rect_nofill_y:
             move $t3, $a2			# Pointer to current pixel to start x loops; start at top-left corner
             seq $t1, $t3, $t5			# $t1 = 1 if current row is starting row
             
-            bne $t1, $zero, nofill_rect_x	# Skip to rect_x_loop if $t1 == 1
+            bne $t1, $zero, rect_nofill_x	# Skip to rect_x_loop if $t1 == 1
                 addi $t5, $a3, -512		# Set $t5 to last row starting address
                 seq $t1, $t3, $t5			# $t1 = 1 if current row is ending row
                  
             #-----------------------------------------------------------------------------------------------------------------
-            nofill_rect_x:
-                beq $t1, $zero, no_fill	# If $t1 == 1, draw entire line; else, draw only at start and end of row			
+            rect_nofill_x:
+                beq $t1, $zero, no_fill		# If $t1 == 1, draw entire line; else, draw only at start and end of row			
                     sw $t0, ($t3) 		# Paint this pixel
                 no_fill:
                 
@@ -102,17 +102,17 @@ main:
                 addi $t2, $t2, 4		# Restore $t2 to row ending address
                 
                 addiu $t3, $t3, 4 		# Increment byte address
-                bne $t3, $t2, nofill_rect_x	# Keep going if not past the right edge of the rectangle
+                bne $t3, $t2, rect_nofill_x	# Keep going if not past the right edge of the rectangle
             #-----------------------------------------------------------------------------------------------------------------
     
-        # Continue Y loop for each row
-        addu $a2, $a2, $t4			# Advace one row (left-edge pointer)
-        addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
-        bne $a2, $a3, nofill_rect_y		# Keep going if not exceeding the bottom of the rectangle
+            # Continue Y loop for each row
+            addu $a2, $a2, $t4			# Advace one row (left-edge pointer)
+            addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
+            bne $a2, $a3, rect_nofill_y		# Keep going if not exceeding the bottom of the rectangle
         #-----------------------------------------------------------------------------------------------------------------
 
         # Return from the rectangle procedure
-        nofill_rect_return:
+        rect_nofill_return:
         jr $ra
         
         
@@ -145,7 +145,7 @@ main:
     	
         #-----------------------------------------------------------------------------------------------------------------
         rect_y_loop:
-            move $t3, $a2			# Pointer to current pixel to start x loops; start at top-left corner
+            move $t3, $a2		# Pointer to current pixel to start x loops; start at top-left corner
                  
             #-----------------------------------------------------------------------------------------------------------------
             rect_x_loop:
@@ -154,10 +154,10 @@ main:
                 bne $t3, $t2, rect_x_loop 	# Keep going if not past the right edge of the rectangle
             #-----------------------------------------------------------------------------------------------------------------
     
-        # Continue Y loop for each row
-        addu $a2, $a2, $t4			# Advace one row (left-edge pointer)
-        addu $t2, $t2, $t4			# Advace one row (right-edge pointer)
-        bne $a2, $a3, rect_y_loop 		# Keep going if not exceeding the bottom of the rectangle
+            # Continue Y loop for each row
+            addu $a2, $a2, $t4		# Advace one row (left-edge pointer)
+            addu $t2, $t2, $t4		# Advace one row (right-edge pointer)
+            bne $a2, $a3, rect_y_loop 	# Keep going if not exceeding the bottom of the rectangle
         #-----------------------------------------------------------------------------------------------------------------
 
         # Return from the rectangle procedure
