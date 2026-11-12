@@ -5,6 +5,10 @@
 .globl drawMap
 
 drawMap:
+    addi $sp, $sp, -24	# Frame (24 bytes) - outgoing stack arguments for rectNoFill
+    sw $ra, 20($sp)	# Save $ra on stack
+    sw $a0, 16($sp)	# imageBuffer: 5th argument for rectNoFill
+    
     # Rooms
     #--------------------------------------------------------------
     # Main room
@@ -144,3 +148,7 @@ drawMap:
     jal rectNoFill	# Invoke rectNoFill procedure
     #--------------------------------------------------------------
     
+    lw $ra, 20($sp)	# Restore $ra from stack
+    addi $sp, $sp, 24	# Restore stack pointer
+    
+    jr $ra
