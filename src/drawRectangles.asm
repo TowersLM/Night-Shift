@@ -14,7 +14,7 @@ rectNoFill:
     sw $a1, 4($sp)	# Save $a1 on stack (width)
     sw $a0, 0($sp)	# Save $a0 on stack (x1)
     
-    lw $t0, 36($sp)	# Get imageBuffer from stack (20 + 16)
+    la $t0, imageBuffer	# Load imageBuffer
     li $t1, 0x00FFFFFF 	# Color: white in 24-bit RGB
 
     beq $a1, $zero, rect_nofill_return	# Zero width: draw nothing
@@ -93,8 +93,8 @@ rectFill:
     sw $a1, 4($sp)	# Save $a1 on stack (width)
     sw $a0, 0($sp)	# Save $a0 on stack (x1)
     
-    lw $t0, 36($sp)	# Get imageBuffer from stack (20 + 16)
-    lw $t1, 40($sp)	# Get color value from stack (20 + 20)
+    la $t0, imageBuffer	# Load imageBuffer
+    lw $t1, 36($sp)	# Get color value from stack (16 + 20)
 
     beq $a1, $zero, rect_return 	# Zero width: draw nothing
     beq $a3, $zero, rect_return 	# Zero height: draw nothing
