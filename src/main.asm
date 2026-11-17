@@ -1,6 +1,7 @@
 .data
 
 # Display dimensions in pixels: 512 x 512 (128 x 128 units)
+.globl imageBuffer
 imageBuffer: .space 0x100000	# Allocate space for 512 * 512 * 4 (each pixel is stored with a word)
 
 .text
@@ -50,6 +51,7 @@ main:
     
     la $a0, imageBuffer		# Arg 1 for drawMap
     jal drawMap			# Invoke drawMap global procedure
+    jal runTimer
     
     # Exit program
     li $v0, 10
