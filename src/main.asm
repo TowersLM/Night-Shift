@@ -1,7 +1,7 @@
 .data
 
 # Display dimensions in pixels: 512 x 512 (128 x 128 units)
-.globl imageBuffer
+.globl imageBuffer		# Declare imageBuffer as global
 imageBuffer: .space 0x100000	# Allocate space for 512 * 512 * 4 (each pixel is stored with a word)
 
 .text
@@ -9,17 +9,15 @@ imageBuffer: .space 0x100000	# Allocate space for 512 * 512 * 4 (each pixel is s
 .globl main
 
 main:
-    addi $sp, $sp, -24	# Frame (24 bytes) for imageBuffer and color arguments
-    la $t0, imageBuffer	# Load imageBuffer to $t0
-    sw $t0, 16($sp)	# Save $t0 on stack
+    addi $sp, $sp, -24	# Frame (24 bytes) for color argument
     li $t1, 0x00FFFFFF 	# Default color: white in 24-bit RGB
-    sw $t1, 20($sp)	# Save $t1 on stack
+    sw $t1, 16($sp)	# Save $t1 on stack
     
     # Testing
     #---------------------------------------------------------------------------------------------------------------------
     # Testing grid (8x8 units: This is just to see relative positions more clearly when marking positions)
     li $t1, 0x000000FF	# Color: blue in 24-bit RGB
-    sw $t1, 20($sp)	# Save $t1 on stack	# Save $t0 on stack <--- SAVE COLOR ON STACK WHEN CALLING rectFill
+    sw $t1, 16($sp)	# Save $t1 on stack	# Save $t0 on stack <--- SAVE COLOR ON STACK WHEN CALLING rectFill
     
     li $a0, 0		# x1
     li $a1, 8		# width
@@ -49,9 +47,8 @@ main:
         bne $a2, 128, grid_loop_y	# Exit outer loop when y is 128
     #---------------------------------------------------------------------------------------------------------------------
     
-    la $a0, imageBuffer		# Arg 1 for drawMap
     jal drawMap			# Invoke drawMap global procedure
-    jal runTimer
+    jal timerBattery		# Invoke timerBattery global procedure
     
     # Exit program
     li $v0, 10
