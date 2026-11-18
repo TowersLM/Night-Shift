@@ -5,25 +5,26 @@
 changeLeftDoorColor:
 	move $t1, $a0 # move door state to $t1
 	
-    	li $a0, 69		# x1
-    	li $a1, 6		# width
-    	li $a2, 87		# y1
-    	li $a3, 6		# height
+    	li $a0, 54		# x1
+    	li $a1, 4		# width
+    	li $a2, 88		# y1
+    	li $a3, 4		# height
     	
     	j rect
     	
 changeRightDoorColor:
 	move $t1, $a0 # move door state to $t1
 	
-    	li $a0, 53		# x1
-    	li $a1, 6		# width
-    	li $a2, 87		# y1
-    	li $a3, 6		# height
+	li $a0, 70		# x1
+    	li $a1, 4		# width
+    	li $a2, 88		# y1
+    	li $a3, 4		# height
 
 rect:
     
     	la  $t0, imageBuffer
-    	addi   $t1, $t1, 0x00FFFFFF	# sets color to paint with
+    	seq $t1, $t1, 0			# Flip $t1 (0 -> 1, 1 -> 0)
+    	addi   $t1, $t1, 0x00FFFFFF	# Sets color to paint with
 
     	beq $a1, $zero, rect_return 	# Zero width: draw nothing
     	beq $a3, $zero, rect_return 	# Zero height: draw nothing
