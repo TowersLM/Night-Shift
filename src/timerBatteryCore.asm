@@ -169,11 +169,46 @@ pi_left:
     lw   $t2, left_door
     xori $t2, $t2, 1               # toggle 0 <-> 1
     sw   $t2, left_door
+    
+    addi $sp, $sp, -20
+    sw $ra, 16($sp)	# Save $ra on stack
+    sw $a3, 12($sp)	# Save $a3 on stack 
+    sw $a2, 8($sp)	# Save $a2 on stack 
+    sw $a1, 4($sp)	# Save $a1 on stack 
+    sw $a0, 0($sp)	# Save $a0 on stack 
+    
+    move $a0, $t2 	# Set $a0 to door state
+    jal changeLeftDoorColor
+    
+    lw $a0, 0($sp)	# Restore $a0 from stack
+    lw $a1, 4($sp)	# Restore $a1 from stack
+    lw $a2, 8($sp)	# Restore $a2 from stack
+    lw $a3, 12($sp)	# Restore $a3 from stack
+    lw $ra, 16($sp)	# Restore $ra from stack
+    addi $sp, $sp, 20	# Restore stack pointer
+    
     j    pi_changed
 pi_right:
     lw   $t2, right_door
     xori $t2, $t2, 1
     sw   $t2, right_door
+    
+    addi $sp, $sp, -20
+    sw $ra, 16($sp)	# Save $ra on stack
+    sw $a3, 12($sp)	# Save $a3 on stack 
+    sw $a2, 8($sp)	# Save $a2 on stack 
+    sw $a1, 4($sp)	# Save $a1 on stack 
+    sw $a0, 0($sp)	# Save $a0 on stack 
+    
+    move $a0, $t2 	# Set $a0 to door state
+    jal changeRightDoorColor
+    
+    lw $a0, 0($sp)	# Restore $a0 from stack
+    lw $a1, 4($sp)	# Restore $a1 from stack
+    lw $a2, 8($sp)	# Restore $a2 from stack
+    lw $a3, 12($sp)	# Restore $a3 from stack
+    lw $ra, 16($sp)	# Restore $ra from stack
+    addi $sp, $sp, 20	# Restore stack pointer
 pi_changed:
     li   $t2, 1
     sw   $t2, dirty
