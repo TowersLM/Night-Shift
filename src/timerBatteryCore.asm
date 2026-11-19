@@ -31,7 +31,7 @@
 .eqv NIGHT_HOURS  6         # 12 AM -> 6 AM
 .eqv MAX_POWER    1000      # 100.0% (stored in tenths of a percent)
 .eqv BASE_DRAIN   2         # drain per tick with nothing on   (0.1% / tick)
-.eqv DOOR_DRAIN   3         # extra drain per tick per closed door
+.eqv DOOR_DRAIN   12         # extra drain per tick per closed door
 .eqv LOOP_SLEEP   10        # ms to sleep each loop (keeps MARS responsive)
 
 # ---------------- MMIO keyboard addresses ----------------
@@ -118,6 +118,8 @@ game_win:
 game_quit:
     la   $a0, str_quit
 game_exit:
+    jal gameOverScreen
+    
     li   $v0, 4
     syscall
     li   $v0, 10                   # exit
