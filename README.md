@@ -29,6 +29,15 @@ Bitmap Display settings
 - Unit Height in Pixels: 4
 - Display Width in Pixels: 512
 - Display Height in Pixels: 512
+- Base address for display: 0x100100000 (static data)
+
+<br>
+
+| Door block | Foxy's movement |
+| :-----: | :-----: |
+| <img width="400" height="400" alt="defend" src="https://github.com/user-attachments/assets/50ad777d-d27a-48b4-9752-caf2f50aa5b9" /> | <img width="400" height="400" alt="foxy_move" src="https://github.com/user-attachments/assets/41aeaefe-398f-4820-91f9-bb1882a14e4f" />|
+
+<br>
 
 # How to play
 - Controls: A to open/close left door, D to open/close right door
@@ -38,6 +47,9 @@ Bitmap Display settings
 
 <br>
 
-| Door block | Foxy movement |
-| :-----: | :-----: |
-| <img width="504" height="506" alt="defend" src="https://github.com/user-attachments/assets/50ad777d-d27a-48b4-9752-caf2f50aa5b9" /> | <img width="504" height="499" alt="foxy_move" src="https://github.com/user-attachments/assets/41aeaefe-398f-4820-91f9-bb1882a14e4f" />|
+**Death Screen**
+
+<br>
+
+<img width="931" height="564" alt="death" src="https://github.com/user-attachments/assets/66de9b39-5896-49c6-a026-8b9697d32848" />
+
