@@ -26,7 +26,7 @@
 ###############################################################################
 
 # ---------------- Tunable constants ----------------
-.eqv HOUR_MS      60000     # real milliseconds per in-game hour (60s -> 6 min night)
+.eqv HOUR_MS      20000     # real milliseconds per in-game hour (20s -> 2 min night)
 .eqv TICK_MS      1000      # how often power drains (ms)
 .eqv NIGHT_HOURS  6         # 12 AM -> 6 AM
 .eqv MAX_POWER    1000      # 100.0% (stored in tenths of a percent)
@@ -34,12 +34,21 @@
 .eqv DOOR_DRAIN   12         # extra drain per tick per closed door
 .eqv LOOP_SLEEP   10        # ms to sleep each loop (keeps MARS responsive)
 
+.eqv BONNIE_MIN_MS  3000	# Minimum time Bonnie to move
+.eqv CHICA_MIN_MS   3000	# Minimum time Chica to move
+.eqv FREDDY_MIN_MS  5000	# Minimum time Freddy to move
+.eqv FOXY_MIN_MS    7000	# Minimum time Foxy to move
+
 # ---------------- MMIO keyboard addresses ----------------
 .eqv KEY_CTRL     0xffff0000   # bit 0 = 1 when a key is ready
 .eqv KEY_DATA     0xffff0004   # ASCII of the key pressed
 
 .data
 # ---------------- Game state ----------------
+# Make door states global so they can be read in enemyAI
+.globl left_door
+.globl right_door
+
 power:       .word MAX_POWER
 hour:        .word 0          # 0 = 12 AM, 1 = 1 AM, ... 6 = 6 AM
 left_door:   .word 0          # 0 = open, 1 = closed
@@ -47,6 +56,28 @@ right_door:  .word 0
 last_tick:   .word 0          # time (ms) of the last power tick
 hour_start:  .word 0          # time (ms) the current hour began
 dirty:       .word 1          # 1 = status changed, redraw needed
+
+# Time of last move and wait time for each animatronic
+.globl bonnie_last_move
+.globl bonnie_interval
+.globl chica_last_move
+.globl chica_interval
+.globl freddy_last_move
+.globl freddy_interval
+.globl foxy_last_move
+.globl foxy_interval
+
+bonnie_last_move: .word 0
+bonnie_interval:  .word 0
+
+chica_last_move:  .word 0
+chica_interval:   .word 0
+
+freddy_last_move: .word 0
+freddy_interval:  .word 0
+
+foxy_last_move:   .word 0
+foxy_interval:    .word 0
 
 # ---------------- Strings ----------------
 str_intro:   .asciiz "=== NIGHT SHIFT ===\nA = left door, D = right door, Q = quit\n(Connect the Keyboard and Display MMIO Simulator and type there.)\n\n"
@@ -88,6 +119,10 @@ game_loop:
     jal  update_power
     move $a0, $s0
     jal  update_clock
+    
+    # --- check if an enemy needs to move ---
+    move $a0, $s0
+    jal  enemyAI
 
     # --- draw if something changed ---
     lw   $t0, dirty
@@ -111,15 +146,15 @@ game_power_out:
     sw   $zero, right_door
     jal  print_status
     la   $a0, str_out
+    jal gameOverScreen
     j    game_exit
 game_win:
     la   $a0, str_win
+    jal winScreen
     j    game_exit
 game_quit:
     la   $a0, str_quit
 game_exit:
-    jal gameOverScreen
-    
     li   $v0, 4
     syscall
     li   $v0, 10                   # exit
@@ -141,6 +176,40 @@ init_game:
     syscall
     sw   $a0, last_tick
     sw   $a0, hour_start
+    
+    sw $a0, bonnie_last_move
+    sw $a0, chica_last_move
+    sw $a0, freddy_last_move
+    sw $a0, foxy_last_move
+    
+    # Initial interval for Bonnie (3000–9000 ms)
+    li $a0, 0
+    li $a1, 6001			# Generate number from 0 to 6000
+    li $v0, 42				# syscall 42: generate pseudorandom integer
+    syscall
+    addiu $a0, $a0, BONNIE_MIN_MS	# Add min time to generated number
+    sw $a0, bonnie_interval
+    
+    # Initial interval for Chica (3000–9000 ms)
+    syscall
+    addiu $a0, $a0, CHICA_MIN_MS	# Add min time to generated number
+    sw $a0, chica_interval
+    
+    # Initial interval for Freddy (5000–15000 ms)
+    li $a0, 0
+    li $a1, 10001			# Generate number from 0 to 10000
+    li $v0, 42				# syscall 42: generate pseudorandom integer
+    syscall
+    addiu $a0, $a0, FREDDY_MIN_MS	# Add min time to generated number
+    sw $a0, freddy_interval
+    
+    # Initial interval for Foxy (7000–20000 ms)
+    li $a0, 0
+    li $a1, 13001			# Generate number from 0 to 13000
+    li $v0, 42				# syscall 42: generate pseudorandom integer
+    syscall
+    addiu $a0, $a0, FOXY_MIN_MS		# Add min time to generated number
+    sw $a0, foxy_interval
 
     li   $v0, 4
     la   $a0, str_intro
