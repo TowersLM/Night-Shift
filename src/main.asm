@@ -10,7 +10,21 @@ imageBuffer: .space 0x100000	# Allocate space for 512 * 512 * 4 (each pixel is s
 
 main:
     addi $sp, $sp, -24		# Frame (24 bytes) for color argument
-    li $t1, 0x00FFFFFF 	# Default color: white in 24-bit RGB
+    li $t1, 0x00000000 		# Default color: black in 24-bit RGB
+    sw $t1, 16($sp)		# Save $t1 on stack
+    
+    la $t0, imageBuffer		# Load imageBuffer
+    li $t2, 16384		# 16384 pixels (4x4 unit in pixels)
+    li $t3, 0			# Counter
+
+    # Clear display from previous session
+    reset_display:
+        sw $t1, ($t0)			# Paint pixel
+        addiu $t0, $t0, 4		# Set pointer to next pixel
+        addiu $t3, $t3, 1		# Increment counter
+        bne $t3, $t2, reset_display	# Loop to start until last pixel is reached
+        
+    li $t1, 0x00FFFFFF 		# Color: white in 24-bit RGB
     sw $t1, 16($sp)		# Save $t1 on stack
     
     # Player
@@ -70,7 +84,7 @@ main:
     jal drawMap			# Invoke drawMap global procedure
     jal timerBattery		# Invoke timerBattery global procedure
     
-    # Exit program
+    # Exit program (redundant)
     li $v0, 10
     syscall
     
