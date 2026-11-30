@@ -1,5 +1,9 @@
 # Survival-Game-Mips
 "Title" is a top-down survival game heavily inspired by the 2014 indie horror game Five Nights at Freddy's. The game is made entirely in MIPS assembly language
+<br>
+
+<img width="940" height="601" alt="Screenshot from 2026-11-30 01-01-26" src="https://github.com/user-attachments/assets/965981ac-0505-4192-85ad-05d409919e6f" />
+
 
 # Download
 To play the game, MARS (MIPS Assembler and Runtime Simulator) is required. It can be downloaded from the tools folder of this repository.
@@ -31,3 +35,9 @@ Bitmap Display settings
 - Objective: Survive the night by keeping the animatronics from entering the security room
 - You lose if you run out of power or fail to prevent an animatronic attack
 - The current power level and time are shown in Run I/O
+
+<br>
+
+| Door block | Foxy movement |
+| :-----: | :-----: |
+| <img width="504" height="506" alt="defend" src="https://github.com/user-attachments/assets/50ad777d-d27a-48b4-9752-caf2f50aa5b9" /> | <img width="504" height="499" alt="foxy_move" src="https://github.com/user-attachments/assets/41aeaefe-398f-4820-91f9-bb1882a14e4f" />|
