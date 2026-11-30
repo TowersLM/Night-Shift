@@ -9,43 +9,63 @@ imageBuffer: .space 0x100000	# Allocate space for 512 * 512 * 4 (each pixel is s
 .globl main
 
 main:
-    addi $sp, $sp, -24	# Frame (24 bytes) for color argument
+    addi $sp, $sp, -24		# Frame (24 bytes) for color argument
     li $t1, 0x00FFFFFF 	# Default color: white in 24-bit RGB
-    sw $t1, 16($sp)	# Save $t1 on stack
+    sw $t1, 16($sp)		# Save $t1 on stack
     
-    # Testing
-    #---------------------------------------------------------------------------------------------------------------------
-    # Testing grid (8x8 units: This is just to see relative positions more clearly when marking positions)
-    li $t1, 0x000000FF	# Color: blue in 24-bit RGB
-    sw $t1, 16($sp)	# Save $t1 on stack	# Save $t0 on stack <--- SAVE COLOR ON STACK WHEN CALLING rectFill
+    # Player
+    li $a0, 62		# x1
+    li $a1, 4		# width
+    li $a2, 88		# y1
+    li $a3, 4		# height
+    jal rectFill	# Invoke rectFill procedure
     
-    li $a0, 0		# x1
-    li $a1, 8		# width
-    li $a2, 0		# y1
-    li $a3, 8		# height
-    li $t6, 0		# row offset bool: 0-false, 1-true
-    grid_loop_y:
-    	bne $t6, $zero, condition_2	# If $t6 != 0, goto condition_2
-    	    li $a0, 0			# x starts at 0
-    	    li $t6, 1			# $t6 = 1 (row offset: true)
-    	    j grid_loop_x
-    	    
-    	condition_2:
-    	bne $t6, 1, grid_loop_x		# If $t6 != 1, goto grid_loop_x
-    	    li $a0, 8			# x starts at 8
-    	    li $t6, 0			# $t6 = 0 (row offset: false)
-    	
-        grid_loop_x:
-            jal rectFill		# Invoke rectFill global procedure
-            addiu $a0, $a0, 16		# Increment x by 16 (skip a square)
-            beq $a0, 128, grid_x_exit	# Row with no offset: exit loop when x is 128
-            beq $a0, 136, grid_x_exit	# Row with offset: exit loop when x is 136
-            j grid_loop_x		# Loop to start of grid_loop_x
-        grid_x_exit:
-            
-        addiu $a2, $a2, 8		# Increment y by 8
-        bne $a2, 128, grid_loop_y	# Exit outer loop when y is 128
-    #---------------------------------------------------------------------------------------------------------------------
+    
+    li $t1, 0x004256d2 	# Color: light blue in 24-bit RGB
+    sw $t1, 16($sp)		# Save $t1 on stack
+    
+    # Bonnie start pos
+    li $a0, 55		# x1
+    li $a1, 4		# width
+    li $a2, 26		# y1
+    li $a3, 4		# height
+    jal rectFill	# Invoke rectFill procedure
+    
+    li $t1, 0x006c4b31		# Color: brown in 24-bit RGB
+    sw $t1, 16($sp)		# Save $t1 on stack
+    
+    # Freddy start pos
+    li $a0, 62		# x1
+    li $a1, 4		# width
+    li $a2, 26		# y1
+    li $a3, 4		# height
+    jal rectFill	# Invoke rectFill procedure
+    
+    li $t1, 0x00FFFF00 	# Color: yellow in 24-bit RGB
+    sw $t1, 16($sp)		# Save $t1 on stack
+    
+    # Chica start pos
+    li $a0, 69		# x1
+    li $a1, 4		# width
+    li $a2, 26		# y1
+    li $a3, 4		# height
+    jal rectFill	# Invoke rectFill procedure
+    
+    li $t1, 0x00FF0000 	# Color: red in 24-bit RGB
+    sw $t1, 16($sp)		# Save $t1 on stack
+    
+    # Foxy start pos
+    li $a0, 18		# x1
+    li $a1, 4		# width
+    li $a2, 40		# y1
+    li $a3, 4		# height
+    jal rectFill	# Invoke rectFill procedure
+    
+    # Initial starting states for animatronics
+    li $s2, 0
+    li $s3, 0
+    li $s4, 0
+    li $s5, 0
     
     jal drawMap			# Invoke drawMap global procedure
     jal timerBattery		# Invoke timerBattery global procedure
