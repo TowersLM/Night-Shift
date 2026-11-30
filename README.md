@@ -20,7 +20,7 @@ The game itself can be downloaded as a zip folder from the releases tab.
 
 - Use the Bitmap Display and MMIO Simulator tools in MARS
 - Connect both tools to MIPS before running
-- Run the game from main.asm
+- Assemble and run the game from main.asm
 <img width="254" height="213" alt="image" src="https://github.com/user-attachments/assets/8a044c90-5384-4794-a85a-3f9f21ca399e" />
 <br>
 <br>
@@ -49,6 +49,7 @@ Bitmap Display settings
 - Objective: Survive the night by keeping the animatronics from entering the security room
 - You lose if you run out of power or fail to prevent an animatronic attack
 - The current power level and time are shown in Run I/O
+- To quit the game, press Q
 
 <br>
 
