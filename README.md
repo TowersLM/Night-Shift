@@ -35,7 +35,7 @@ Bitmap Display settings
 
 | Door block | Foxy's movement |
 | :-----: | :-----: |
-| <img width="400" height="400" alt="defend" src="https://github.com/user-attachments/assets/50ad777d-d27a-48b4-9752-caf2f50aa5b9" /> | <img width="400" height="400" alt="foxy_move" src="https://github.com/user-attachments/assets/41aeaefe-398f-4820-91f9-bb1882a14e4f" />|
+| <img width="350" height="350" alt="defend" src="https://github.com/user-attachments/assets/50ad777d-d27a-48b4-9752-caf2f50aa5b9" /> | <img width="350" height="350" alt="foxy_move" src="https://github.com/user-attachments/assets/41aeaefe-398f-4820-91f9-bb1882a14e4f" />|
 
 <br>
 
