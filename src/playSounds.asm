@@ -123,7 +123,7 @@ moveSound:
     sw $a0, 0($sp)	# Save $a0 on stack
         
     li $a0, 60		# Pitch
-    li $a1, 100		# Duration
+    li $a1, 350		# Duration
     li $a2, 30		# Instrument
     li $a3, 100 	# Volume 
     li $v0, 33		# syscall 33: play sound (synchronous)
