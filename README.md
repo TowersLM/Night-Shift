@@ -1,5 +1,5 @@
 # Night Shift (FNAF in MIPS)
-Night Shift is a top-down survival game heavily inspired by the 2014 indie horror game Five Nights at Freddy's, made entirely in MIPS assembly language.
+Night Shift is a top-down survival game heavily based on the 2014 indie horror game Five Nights at Freddy's, made entirely in MIPS assembly language.
 <br>
 
 <p align="center">
