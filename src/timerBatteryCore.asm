@@ -57,6 +57,9 @@ last_tick:   .word 0          # time (ms) of the last power tick
 hour_start:  .word 0          # time (ms) the current hour began
 dirty:       .word 1          # 1 = status changed, redraw needed
 
+last_a_event: .word 0	      # stores time since last "a" keypress event
+last_d_event: .word 0	      # stores time since last "d" keypress event
+
 # Time of last move and wait time for each animatronic
 .globl bonnie_last_move
 .globl bonnie_interval
@@ -105,14 +108,14 @@ timerBattery:
     jal  init_game
 
 game_loop:
-    # --- input ---
-    jal  poll_input
-    bnez $v0, game_quit            # Q pressed
-
     # --- current time -> $s0 ---
     li   $v0, 30                   # syscall 30: system time (low 32 bits in $a0)
     syscall
     move $s0, $a0
+    
+    # --- input ---
+    jal  poll_input
+    bnez $v0, game_quit            # Q pressed
 
     # --- timers ---
     move $a0, $s0
@@ -171,6 +174,10 @@ init_game:
     sw   $zero, right_door
     li   $t0, 1
     sw   $t0, dirty
+    
+    # Set time since last keypress events to 0
+    sw $zero, last_a_event
+    sw $zero, last_d_event
 
     li   $v0, 30                   # start both timers now
     syscall
@@ -191,6 +198,9 @@ init_game:
     sw $a0, bonnie_interval
     
     # Initial interval for Chica (3000–9000 ms)
+    li $a0, 0
+    li $a1, 6001			# Generate number from 0 to 6000
+    li $v0, 42				# syscall 42: generate pseudorandom integer
     syscall
     addiu $a0, $a0, CHICA_MIN_MS	# Add min time to generated number
     sw $a0, chica_interval
@@ -234,9 +244,19 @@ poll_input:
     beq  $t1, 'a', pi_left
     beq  $t1, 'd', pi_right
     beq  $t1, 'q', pi_quit
+    
     j    pi_done
-
 pi_left:
+    # Check time since previous A event
+    lw   $t3, last_a_event
+    subu $t4, $s0, $t3
+
+    # Update timestamp even when ignoring the event
+    sw   $s0, last_a_event
+
+    # Ignore repeated A events within 200 ms
+    bltu $t4, 200, pi_done
+
     lw   $t2, left_door
     xori $t2, $t2, 1               # toggle 0 <-> 1
     sw   $t2, left_door
@@ -260,6 +280,16 @@ pi_left:
     
     j    pi_changed
 pi_right:
+    # Check time since previous D event
+    lw   $t3, last_d_event
+    subu $t4, $s0, $t3
+
+    # Update timestamp even when ignoring the event
+    sw   $s0, last_d_event
+
+    # Ignore repeated D events within 200 ms
+    bltu $t4, 200, pi_done
+
     lw   $t2, right_door
     xori $t2, $t2, 1
     sw   $t2, right_door

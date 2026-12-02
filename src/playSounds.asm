@@ -126,7 +126,7 @@ moveSound:
     li $a1, 350		# Duration
     li $a2, 30		# Instrument
     li $a3, 100 	# Volume 
-    li $v0, 33		# syscall 33: play sound (synchronous)
+    li $v0, 31		# syscall 31: play sound (asynchronous)
     syscall
 
     lw $a0, 0($sp)	# Restore $a0 from stack
